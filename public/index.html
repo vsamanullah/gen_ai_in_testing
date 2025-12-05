@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management App</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <svg class="app-logo-small" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#4F46E5;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#7C3AED;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <circle cx="50" cy="50" r="45" fill="url(#logoGradient)" opacity="0.1"/>
+                <circle cx="50" cy="35" r="12" fill="url(#logoGradient)"/>
+                <path d="M 30 60 Q 30 48 50 48 Q 70 48 70 60 L 70 75 Q 70 80 65 80 L 35 80 Q 30 80 30 75 Z" fill="url(#logoGradient)"/>
+                <circle cx="35" cy="45" r="6" fill="url(#logoGradient)" opacity="0.7"/>
+                <circle cx="65" cy="45" r="6" fill="url(#logoGradient)" opacity="0.7"/>
+            </svg>
+            <h2>Employee<br>Management</h2>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-page="dashboard">
+                <span class="icon">📊</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-page="employees">
+                <span class="icon">👥</span>
+                <span>Employees</span>
+            </a>
+            <a href="#" class="nav-item" data-page="leaves">
+                <span class="icon">🏖️</span>
+                <span>Leave Management</span>
+            </a>
+            <a href="#" class="nav-item" data-page="attendance">
+                <span class="icon">⏰</span>
+                <span>Attendance</span>
+            </a>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">👤</div>
+                <div class="user-details">
+                    <div class="user-name" id="userName">User</div>
+                    <div class="user-role" id="userRole">Employee</div>
+                </div>
+            </div>
+            <button class="btn btn-logout" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="topbar">
+            <h1 id="pageTitle">Dashboard</h1>
+            <div class="topbar-actions">
+                <span id="currentDate"></span>
+            </div>
+        </div>
+
+        <!-- Dashboard Page -->
+        <div id="dashboardPage" class="page active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <h3 id="totalEmployees">0</h3>
+                        <p>Total Employees</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏰</div>
+                    <div class="stat-info">
+                        <h3 id="presentToday">0</h3>
+                        <p>Present Today</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏖️</div>
+                    <div class="stat-info">
+                        <h3 id="pendingLeaves">0</h3>
+                        <p>Pending Leaves</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏢</div>
+                    <div class="stat-info">
+                        <h3 id="departments">0</h3>
+                        <p>Departments</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-sections">
+                <div class="section">
+                    <h2>Recent Leave Requests</h2>
+                    <div id="recentLeaves" class="table-container"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Employees Page -->
+        <div id="employeesPage" class="page">
+            <div class="page-header">
+                <h2>Employee Management</h2>
+                <button class="btn btn-primary" onclick="showAddEmployeeModal()">+ Add Employee</button>
+            </div>
+            <div id="employeesTable" class="table-container"></div>
+        </div>
+
+        <!-- Leaves Page -->
+        <div id="leavesPage" class="page">
+            <div class="page-header">
+                <h2>Leave Management</h2>
+                <button class="btn btn-primary" onclick="showAddLeaveModal()">+ Request Leave</button>
+            </div>
+            <div id="leavesTable" class="table-container"></div>
+        </div>
+
+        <!-- Attendance Page -->
+        <div id="attendancePage" class="page">
+            <div class="page-header">
+                <h2>Attendance Tracking</h2>
+                <button class="btn btn-primary" onclick="showMarkAttendanceModal()">+ Mark Attendance</button>
+            </div>
+            <div class="filter-bar">
+                <input type="date" id="attendanceDate" class="form-control" style="max-width: 200px;">
+                <button class="btn btn-secondary" onclick="filterAttendance()">Filter</button>
+            </div>
+            <div id="attendanceTable" class="table-container"></div>
+        </div>
+    </div>
+
+    <!-- Modals will be added dynamically -->
+    <div id="modalContainer"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
